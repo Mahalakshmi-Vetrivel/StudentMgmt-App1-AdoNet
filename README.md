@@ -189,7 +189,7 @@ Use `npm run test:watch` to re-run the tests every time you save a file.
 | `auth.service.spec.js` | login success stores the token, login failure stores nothing, Student is not a Teacher, expired token, logout |
 | `students.controller.spec.js` | list loads, API error message shown, **Teacher sees Add/Edit/Delete**, **Student sees none of them**, add posts `yyyy-MM-dd`, delete 404 shows an error |
 
-Karma uses `CHROME_BIN` if set; otherwise `karma.conf.js` uses the default path `C:Program FilesGoogleChromeApplicationrome.exe`. If Chrome is installed elsewhere, set it first:
+Karma uses `CHROME_BIN` if it is set; otherwise `karma.conf.js` uses the default path `C:\Program Files\Google\Chrome\Application\chrome.exe`. If Chrome is installed elsewhere, set it first:
 `$env:CHROME_BIN = "C:\Program Files\Google\Chrome\Application\chrome.exe"`
 
 ## Postman
