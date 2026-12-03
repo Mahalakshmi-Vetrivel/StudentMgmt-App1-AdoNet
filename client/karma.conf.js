@@ -2,6 +2,13 @@
 // files below into it, and runs the Jasmine tests inside that real browser.
 const appRoot = '../src/StudentMgmt.Api/wwwroot/app/';
 
+// If CHROME_BIN is not set, point Karma at the standard Chrome install path (no admin needed).
+const fs = require('fs');
+const defaultChrome = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+if (!process.env.CHROME_BIN && fs.existsSync(defaultChrome)) {
+  process.env.CHROME_BIN = defaultChrome;
+}
+
 module.exports = function (config) {
   config.set({
     frameworks: ['jasmine'],          // Jasmine = the test framework (describe / it / expect)
