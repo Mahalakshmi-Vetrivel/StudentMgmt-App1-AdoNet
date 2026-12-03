@@ -10,9 +10,7 @@ using Microsoft.Extensions.Options;
 using Moq;
 using StudentMgmt.Api.Controllers;
 using StudentMgmt.Api.DTOs;
-using StudentMgmt.Api.Models;
 using StudentMgmt.Api.Repositories;
-using StudentMgmt.Api.Services;
 using StudentMgmt.Api.Settings;
 using StudentMgmt.Api.Tests.Helpers;
 
@@ -72,10 +70,9 @@ public class RoleAuthorizationTests : IClassFixture<WebApplicationFactory<Progra
         var client = _factory.CreateClient();
         if (role is null) return client; // no token at all
 
-        // Use the API's own token generator + settings so the token is valid.
-        var settings = _factory.Services.GetRequiredService<IOptions<JwtSettings>>();
-        var generator = new JwtTokenGenerator(settings);
-        var (token, _) = generator.GenerateToken(new User { Id = 1, Name = "Test", Email = "t@test.com", RoleName = role });
+        // Sign the token with the same settings the API uses (from appsettings.json).
+        var settings = _factory.Services.GetRequiredService<IOptions<JwtSettings>>().Value;
+        var token = TestTokenFactory.Create(settings, userId: 1, role);
 
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         return client;
