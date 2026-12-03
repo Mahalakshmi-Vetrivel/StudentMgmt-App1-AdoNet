@@ -1,0 +1,20 @@
+# ---- .NET / Visual Studio ----
+bin/
+obj/
+.vs/
+*.user
+*.suo
+TestResults/
+*.log
+
+# ---- Node / frontend ----
+node_modules/
+coverage/
+
+# AngularJS libraries are copied from node_modules by "npm install" (client/scripts/copy-libs.js)
+src/StudentMgmt.Api/wwwroot/lib/
+
+# ---- OS / editor ----
+Thumbs.db
+.DS_Store
+.vscode/

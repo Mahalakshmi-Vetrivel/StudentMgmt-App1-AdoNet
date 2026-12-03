@@ -1,0 +1,2 @@
+# Let Git normalise line endings (removes the LF/CRLF warnings on Windows)
+* text=auto
