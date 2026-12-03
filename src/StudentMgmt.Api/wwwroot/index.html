@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- ng-app starts AngularJS and tells it which module to use -->
+<html lang="en" ng-app="studentApp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management – App 1 (ADO.NET + AngularJS)</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <!-- Top bar. NavController decides which links to show. -->
+  <header class="topbar" ng-controller="NavController as nav">
+    <a class="brand" href="#!/students">Student Management</a>
+    <nav>
+      <span class="user" ng-if="nav.isLoggedIn()">
+        {{ nav.user().name }} <span class="badge">{{ nav.user().role }}</span>
+      </span>
+      <a href="#!/students" ng-if="nav.isLoggedIn()">Students</a>
+      <a href="" id="logout-link" ng-if="nav.isLoggedIn()" ng-click="nav.logout()">Logout</a>
+      <a href="#!/login" ng-if="!nav.isLoggedIn()">Login</a>
+      <a href="#!/register" ng-if="!nav.isLoggedIn()">Register</a>
+    </nav>
+  </header>
+
+  <!-- ngRoute puts the current page (login / register / students) here -->
+  <main class="container" ng-view></main>
+
+  <!-- Libraries (copied into wwwroot/lib by "npm install" in the client folder) -->
+  <script src="lib/angular.min.js"></script>
+  <script src="lib/angular-route.min.js"></script>
+
+  <!-- Our application: module first, then services, then controllers -->
+  <script src="app/app.module.js"></script>
+  <script src="app/services/api-error.service.js"></script>
+  <script src="app/services/auth.service.js"></script>
+  <script src="app/services/auth.interceptor.js"></script>
+  <script src="app/services/student.service.js"></script>
+  <script src="app/controllers/nav.controller.js"></script>
+  <script src="app/controllers/login.controller.js"></script>
+  <script src="app/controllers/register.controller.js"></script>
+  <script src="app/controllers/students.controller.js"></script>
+</body>
+</html>

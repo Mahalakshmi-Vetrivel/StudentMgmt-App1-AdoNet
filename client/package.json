@@ -1,0 +1,25 @@
+{
+  "name": "studentmgmt-app1-client",
+  "version": "1.0.0",
+  "description": "AngularJS frontend libraries + Jasmine/Karma tests for App 1",
+  "scripts": {
+    "postinstall": "node scripts/copy-libs.js",
+    "test": "karma start karma.conf.js --single-run",
+    "test:watch": "karma start karma.conf.js"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "angular": "1.8.3",
+    "angular-route": "1.8.3"
+  },
+  "devDependencies": {
+    "angular-mocks": "1.8.3",
+    "jasmine-core": "4.6.1",
+    "karma": "6.4.4",
+    "karma-chrome-launcher": "3.2.0",
+    "karma-jasmine": "5.1.0",
+    "karma-ng-html2js-preprocessor": "1.0.0"
+  },
+  "private": true
+}

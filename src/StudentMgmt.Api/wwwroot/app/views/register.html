@@ -1,0 +1,35 @@
+<section class="card narrow">
+  <h1>Register</h1>
+
+  <div class="alert error" id="register-error" ng-if="vm.errorMessage">{{ vm.errorMessage }}</div>
+
+  <form name="registerForm" ng-submit="vm.register(registerForm)" novalidate>
+    <label for="reg-name">Name</label>
+    <input id="reg-name" name="name" ng-model="vm.form.name" required ng-minlength="2" ng-maxlength="100">
+    <small class="field-error" ng-if="registerForm.$submitted && registerForm.name.$invalid">Name must be 2-100 characters.</small>
+
+    <label for="reg-dob">Date of Birth</label>
+    <input id="reg-dob" name="dob" type="date" ng-model="vm.form.dob" max="{{ vm.today }}" required>
+    <small class="field-error" ng-if="registerForm.$submitted && registerForm.dob.$invalid">Enter a date in the past.</small>
+
+    <label for="reg-designation">Designation</label>
+    <select id="reg-designation" name="designation" ng-model="vm.form.designation" required>
+      <option value="Student">Student</option>
+      <option value="Teacher">Teacher</option>
+    </select>
+
+    <label for="reg-email">Email (used to log in)</label>
+    <input id="reg-email" name="email" type="email" ng-model="vm.form.email" required>
+    <small class="field-error" ng-if="registerForm.$submitted && registerForm.email.$invalid">Enter a valid email.</small>
+
+    <label for="reg-password">Password</label>
+    <input id="reg-password" name="password" type="password" ng-model="vm.form.password" required ng-minlength="6">
+    <small class="field-error" ng-if="registerForm.$submitted && registerForm.password.$invalid">At least 6 characters.</small>
+
+    <button id="register-btn" class="btn primary" type="submit" ng-disabled="vm.busy">
+      {{ vm.busy ? 'Registering…' : 'Register' }}
+    </button>
+  </form>
+
+  <p class="muted">Already registered? <a href="#!/login">Login here</a></p>
+</section>

@@ -1,0 +1,23 @@
+<section class="card narrow">
+  <h1>Login</h1>
+
+  <div class="alert success" ng-if="vm.justRegistered">Registration successful. Please log in.</div>
+  <div class="alert error" id="login-error" ng-if="vm.errorMessage">{{ vm.errorMessage }}</div>
+
+  <!-- novalidate = let AngularJS (not the browser popup) handle validation -->
+  <form name="loginForm" ng-submit="vm.login(loginForm)" novalidate>
+    <label for="login-email">Email</label>
+    <input id="login-email" name="email" type="email" ng-model="vm.email" required>
+    <small class="field-error" ng-if="loginForm.$submitted && loginForm.email.$invalid">Enter a valid email.</small>
+
+    <label for="login-password">Password</label>
+    <input id="login-password" name="password" type="password" ng-model="vm.password" required>
+    <small class="field-error" ng-if="loginForm.$submitted && loginForm.password.$invalid">Password is required.</small>
+
+    <button id="login-btn" class="btn primary" type="submit" ng-disabled="vm.busy">
+      {{ vm.busy ? 'Logging in…' : 'Login' }}
+    </button>
+  </form>
+
+  <p class="muted">No account? <a href="#!/register">Register here</a></p>
+</section>

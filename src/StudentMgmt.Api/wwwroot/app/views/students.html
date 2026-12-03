@@ -1,0 +1,67 @@
+<section class="card">
+  <div class="toolbar">
+    <h1>Students</h1>
+    <!-- ROLE-BASED UI: only rendered for a Teacher -->
+    <button id="add-student-btn" class="btn primary" ng-if="vm.isTeacher" ng-click="vm.startAdd()">+ Add Student</button>
+  </div>
+
+  <p class="role-note" id="readonly-note" ng-if="!vm.isTeacher">You are logged in as a Student, so this list is read-only.</p>
+
+  <div class="alert error" id="students-error" ng-if="vm.errorMessage">{{ vm.errorMessage }}</div>
+  <div class="alert success" id="students-success" ng-if="vm.successMessage">{{ vm.successMessage }}</div>
+
+  <!-- Add / Edit form (Teacher only) -->
+  <form id="student-form" class="student-form" name="studentForm" ng-if="vm.isTeacher && vm.showForm"
+        ng-submit="vm.save(studentForm)" novalidate>
+    <h2>{{ vm.editingId === null ? 'Add student' : 'Edit student #' + vm.editingId }}</h2>
+    <div class="form-grid">
+      <div>
+        <label for="student-name">Name</label>
+        <input id="student-name" name="name" ng-model="vm.form.name" required ng-minlength="2" ng-maxlength="100">
+        <small class="field-error" ng-if="studentForm.$submitted && studentForm.name.$invalid">2-100 characters.</small>
+      </div>
+      <div>
+        <label for="student-dob">Date of Birth</label>
+        <input id="student-dob" name="dob" type="date" ng-model="vm.form.dob" max="{{ vm.today }}" required>
+        <small class="field-error" ng-if="studentForm.$submitted && studentForm.dob.$invalid">Enter a past date.</small>
+      </div>
+      <div>
+        <label for="student-email">Email</label>
+        <input id="student-email" name="email" type="email" ng-model="vm.form.email" required>
+        <small class="field-error" ng-if="studentForm.$submitted && studentForm.email.$invalid">Enter a valid email.</small>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button id="save-student-btn" class="btn primary" type="submit">Save</button>
+      <button type="button" class="btn" ng-click="vm.cancel()">Cancel</button>
+    </div>
+  </form>
+
+  <p ng-if="vm.loading" class="muted">Loading…</p>
+  <p ng-if="!vm.loading && vm.students.length === 0 && !vm.errorMessage" class="muted">No students yet.</p>
+
+  <!-- table-wrap scrolls sideways on small screens -->
+  <div class="table-wrap" ng-if="vm.students.length > 0">
+    <table id="students-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Name</th><th>Date of Birth</th><th>Email</th><th>Created By</th>
+          <th ng-if="vm.isTeacher">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="s in vm.students track by s.id">
+          <td>{{ s.id }}</td>
+          <td class="student-name">{{ s.name }}</td>
+          <td>{{ s.dob | date:'dd MMM yyyy' }}</td>
+          <td>{{ s.email }}</td>
+          <td>{{ s.createdByName }}</td>
+          <td ng-if="vm.isTeacher" class="actions">
+            <button class="btn small edit-btn" ng-click="vm.startEdit(s)">Edit</button>
+            <button class="btn small danger delete-btn" ng-click="vm.remove(s)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
