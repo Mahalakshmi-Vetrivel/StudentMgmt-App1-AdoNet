@@ -223,7 +223,7 @@ If you use the Postman **web** app, keep the **Postman Desktop Agent** running s
 
 ## Removing the auth endpoints
 
-Registration and login are kept separate so they can be removed cleanly if the mentor says no.
+Registration and login are kept separate so they can be removed cleanly if they are not required.
 **Keep** JWT *validation* (Program.cs section 4), `Settings/JwtSettings.cs`, the `Jwt` section in `appsettings.json`
 and the `Users`/`Roles` tables. The student endpoints still need a valid token and a `Users` row for `CreatedBy`.
 
@@ -253,7 +253,7 @@ and the `Users`/`Roles` tables. The student endpoints still need a valid token a
 - in `app/app.module.js`, remove the `.when('/register', …)` route;
 - in `index.html`, remove the `Register` link;
 - `authService.register` / `authService.login` (in `app/services/auth.service.js`) call the removed endpoints.
-  Point `login` at whatever token source the mentor specifies, or remove the login page too.
+  Point `login` at the token source that replaces them, or remove the login page too.
 - in `client/test/auth.service.spec.js`, delete the two `login …` tests.
 
 **Postman:** delete the *Register* and *Login* requests and paste a token into the `token` environment variable by hand.
