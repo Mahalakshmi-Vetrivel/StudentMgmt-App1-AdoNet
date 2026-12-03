@@ -1,6 +1,5 @@
 using StudentMgmt.Api.DTOs;
 
-// ===== AUTH FILE (removable) - see README "Removing the auth endpoints" =====
 namespace StudentMgmt.Api.Services;
 
 /// <summary>Business logic for registration and login.</summary>

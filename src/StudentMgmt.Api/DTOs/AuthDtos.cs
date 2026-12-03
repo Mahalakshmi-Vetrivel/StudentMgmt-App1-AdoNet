@@ -1,7 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using StudentMgmt.Api.Validation;
 
-// ===== AUTH FILE (removable) - see README "Removing the auth endpoints" =====
 namespace StudentMgmt.Api.DTOs;
 
 /// <summary>Body of POST /api/auth/register.</summary>

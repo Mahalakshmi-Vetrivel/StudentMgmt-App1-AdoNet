@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Mvc;
 using StudentMgmt.Api.DTOs;
 using StudentMgmt.Api.Services;
 
-// ===== AUTH FILE (removable) - see README "Removing the auth endpoints" =====
 namespace StudentMgmt.Api.Controllers;
 
 /// <summary>

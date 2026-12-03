@@ -2,7 +2,6 @@ using System.Data;
 using Microsoft.Data.SqlClient;
 using StudentMgmt.Api.Models;
 
-// ===== AUTH FILE (removable) - see README "Removing the auth endpoints" =====
 namespace StudentMgmt.Api.Repositories;
 
 /// <summary>

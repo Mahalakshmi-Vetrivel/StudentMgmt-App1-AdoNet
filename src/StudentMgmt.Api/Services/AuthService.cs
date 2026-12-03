@@ -2,7 +2,6 @@ using StudentMgmt.Api.DTOs;
 using StudentMgmt.Api.Models;
 using StudentMgmt.Api.Repositories;
 
-// ===== AUTH FILE (removable) - see README "Removing the auth endpoints" =====
 namespace StudentMgmt.Api.Services;
 
 /// <summary>

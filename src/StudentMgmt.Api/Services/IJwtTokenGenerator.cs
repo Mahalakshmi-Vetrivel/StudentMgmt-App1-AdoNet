@@ -1,6 +1,5 @@
 using StudentMgmt.Api.Models;
 
-// ===== AUTH FILE (removable) - see README "Removing the auth endpoints" =====
 namespace StudentMgmt.Api.Services;
 
 /// <summary>Creates signed JWT tokens for a logged-in user.</summary>

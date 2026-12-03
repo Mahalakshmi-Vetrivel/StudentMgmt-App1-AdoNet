@@ -6,7 +6,6 @@ using Microsoft.IdentityModel.Tokens;
 using StudentMgmt.Api.Models;
 using StudentMgmt.Api.Settings;
 
-// ===== AUTH FILE (removable) - see README "Removing the auth endpoints" =====
 namespace StudentMgmt.Api.Services;
 
 /// <summary>

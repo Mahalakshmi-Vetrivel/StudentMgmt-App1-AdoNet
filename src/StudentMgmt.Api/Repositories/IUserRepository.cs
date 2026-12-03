@@ -1,6 +1,5 @@
 using StudentMgmt.Api.Models;
 
-// ===== AUTH FILE (removable) - see README "Removing the auth endpoints" =====
 namespace StudentMgmt.Api.Repositories;
 
 /// <summary>Database work needed by registration and login.</summary>

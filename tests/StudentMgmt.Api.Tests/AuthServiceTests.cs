@@ -4,7 +4,6 @@ using StudentMgmt.Api.Models;
 using StudentMgmt.Api.Repositories;
 using StudentMgmt.Api.Services;
 
-// ===== AUTH TEST FILE (removable together with the auth endpoints) =====
 namespace StudentMgmt.Api.Tests;
 
 /// <summary>Unit tests for registration and login logic (user repository is mocked).</summary>

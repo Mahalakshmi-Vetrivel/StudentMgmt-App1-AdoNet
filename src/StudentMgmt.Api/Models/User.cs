@@ -1,4 +1,3 @@
-// ===== AUTH FILE (removable) - see README "Removing the auth endpoints" =====
 namespace StudentMgmt.Api.Models;
 
 /// <summary>

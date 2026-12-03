@@ -8,8 +8,8 @@ namespace StudentMgmt.Api.Tests.Helpers;
 
 /// <summary>
 /// Creates a REAL signed JWT for the HTTP role tests, using the same key/issuer/audience
-/// as the API (read from appsettings.json). It is independent of the auth endpoints,
-/// so these tests keep working even if AuthController/AuthService are removed.
+/// as the API (read from appsettings.json). It does not call /api/auth/login,
+/// so these tests need no database and no registered users.
 /// </summary>
 public static class TestTokenFactory
 {

@@ -45,11 +45,10 @@ builder.Services.AddControllers()
 // Scoped = one instance per HTTP request.
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
 
-// ---- AUTH (removable) - see README "Removing the auth endpoints" ----
+// Registration + login (AuthController -> AuthService -> UserRepository)
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IAuthService, AuthService>();
-// ---- END AUTH ----
 
 // ---------------------------------------------------------------- 4. JWT authentication
 builder.Services
