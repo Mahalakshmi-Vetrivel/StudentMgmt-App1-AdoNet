@@ -29,8 +29,10 @@ public class ExceptionHandlingMiddlewareTests
     [Fact]
     public async Task UnexpectedException_Returns500_WithSafeMessage()
     {
+        // Act
         var (status, body) = await RunWithException(new InvalidOperationException("secret internal details"));
 
+        // Assert
         Assert.Equal(500, status);
         Assert.Equal(500, body.GetProperty("status").GetInt32());
         // The internal message must NOT leak to the client.
@@ -40,8 +42,10 @@ public class ExceptionHandlingMiddlewareTests
     [Fact]
     public async Task ArgumentException_Returns400()
     {
+        // Act
         var (status, body) = await RunWithException(new ArgumentException("Bad value"));
 
+        // Assert
         Assert.Equal(400, status);
         Assert.Equal("Bad value", body.GetProperty("message").GetString());
     }
@@ -49,13 +53,16 @@ public class ExceptionHandlingMiddlewareTests
     [Fact]
     public async Task NoException_ResponseIsUntouched()
     {
+        // Arrange
         var middleware = new ExceptionHandlingMiddleware(
             next: ctx => { ctx.Response.StatusCode = 204; return Task.CompletedTask; },
             logger: NullLogger<ExceptionHandlingMiddleware>.Instance);
         var context = new DefaultHttpContext();
 
+        // Act
         await middleware.InvokeAsync(context);
 
+        // Assert
         Assert.Equal(204, context.Response.StatusCode);
     }
 }

@@ -52,10 +52,13 @@ public class AuthServiceTests
     [Fact]
     public async Task Register_DuplicateEmail_ReturnsNull_AndDoesNotInsert()
     {
+        // Arrange
         _users.Setup(u => u.EmailExistsAsync(It.IsAny<string>())).ReturnsAsync(true);
 
+        // Act
         var result = await _service.RegisterAsync(NewTeacher());
 
+        // Assert
         Assert.Null(result);
         _users.Verify(u => u.CreateAsync(It.IsAny<User>()), Times.Never);
     }
@@ -63,13 +66,16 @@ public class AuthServiceTests
     [Fact]
     public async Task Login_CorrectPassword_ReturnsToken()
     {
+        // Arrange
         var user = new User { Id = 3, Name = "Sam", Email = "sam@test.com", RoleName = "Student",
                               PasswordHash = BCrypt.Net.BCrypt.HashPassword("Pass@123") };
         _users.Setup(u => u.GetByEmailAsync("sam@test.com")).ReturnsAsync(user);
         _tokens.Setup(t => t.GenerateToken(user)).Returns(("fake.jwt.token", DateTime.UtcNow.AddHours(1)));
 
+        // Act
         var result = await _service.LoginAsync(new LoginRequest { Email = "sam@test.com", Password = "Pass@123" });
 
+        // Assert
         Assert.NotNull(result);
         Assert.Equal("fake.jwt.token", result!.Token);
         Assert.Equal("Student", result.Role);
@@ -78,12 +84,15 @@ public class AuthServiceTests
     [Fact]
     public async Task Login_WrongPassword_ReturnsNull()
     {
+        // Arrange
         var user = new User { Id = 3, Email = "sam@test.com", RoleName = "Student",
                               PasswordHash = BCrypt.Net.BCrypt.HashPassword("Pass@123") };
         _users.Setup(u => u.GetByEmailAsync("sam@test.com")).ReturnsAsync(user);
 
+        // Act
         var result = await _service.LoginAsync(new LoginRequest { Email = "sam@test.com", Password = "WRONG" });
 
+        // Assert
         Assert.Null(result);
         _tokens.Verify(t => t.GenerateToken(It.IsAny<User>()), Times.Never);
     }
@@ -91,10 +100,13 @@ public class AuthServiceTests
     [Fact]
     public async Task Login_UnknownEmail_ReturnsNull()
     {
+        // Arrange
         _users.Setup(u => u.GetByEmailAsync(It.IsAny<string>())).ReturnsAsync((User?)null);
 
+        // Act
         var result = await _service.LoginAsync(new LoginRequest { Email = "nobody@test.com", Password = "x" });
 
+        // Assert
         Assert.Null(result);
     }
 }

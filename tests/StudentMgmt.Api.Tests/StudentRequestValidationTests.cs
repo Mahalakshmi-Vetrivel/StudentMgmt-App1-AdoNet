@@ -21,14 +21,17 @@ public class StudentRequestValidationTests
     [Fact]
     public void ValidRequest_HasNoErrors()
     {
+        // Act + Assert
         Assert.Empty(Validate(TestData.ValidRequest()));
     }
 
     [Fact]
     public void EmptyRequest_ReportsNameDobAndEmailAsRequired()
     {
+        // Act
         var errors = Validate(new StudentRequest { Name = "", Email = "", Dob = null });
 
+        // Assert
         var fields = errors.SelectMany(e => e.MemberNames).ToList();
         Assert.Contains("Name", fields);
         Assert.Contains("Dob", fields);
@@ -38,22 +41,28 @@ public class StudentRequestValidationTests
     [Fact]
     public void InvalidEmail_IsRejected()
     {
+        // Arrange
         var request = TestData.ValidRequest();
         request.Email = "not-an-email";
 
+        // Act
         var errors = Validate(request);
 
+        // Assert
         Assert.Contains(errors, e => e.MemberNames.Contains("Email"));
     }
 
     [Fact]
     public void FutureDob_IsRejected()
     {
+        // Arrange
         var request = TestData.ValidRequest();
         request.Dob = DateTime.Today.AddDays(1);
 
+        // Act
         var errors = Validate(request);
 
+        // Assert
         Assert.Contains(errors, e => e.MemberNames.Contains("Dob"));
     }
 }

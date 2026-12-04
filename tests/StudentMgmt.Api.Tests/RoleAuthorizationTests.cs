@@ -44,6 +44,7 @@ public class RoleAuthorizationTests : IClassFixture<WebApplicationFactory<Progra
     [Fact]
     public void Controller_RequiresLogin_ForEveryAction()
     {
+        // Act + Assert
         Assert.NotNull(typeof(StudentsController).GetCustomAttribute<AuthorizeAttribute>());
     }
 
@@ -53,12 +54,14 @@ public class RoleAuthorizationTests : IClassFixture<WebApplicationFactory<Progra
     [InlineData(nameof(StudentsController.Delete))]
     public void WriteActions_AreRestrictedToTeacher(string methodName)
     {
+        // Act + Assert
         Assert.Equal("Teacher", AuthorizeOn(methodName)?.Roles);
     }
 
     [Fact]
     public void GetAll_HasNoRoleRestriction_SoStudentsCanRead()
     {
+        // Act + Assert
         Assert.Null(AuthorizeOn(nameof(StudentsController.GetAll)));
     }
 
@@ -81,26 +84,33 @@ public class RoleAuthorizationTests : IClassFixture<WebApplicationFactory<Progra
     [Fact]
     public async Task NoToken_GetStudents_Returns401()
     {
+        // Act
         var response = await ClientFor(null).GetAsync("/api/students");
 
+        // Assert
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 
     [Fact]
     public async Task Student_GetStudents_Returns200()
     {
+        // Arrange
         _repository.Setup(r => r.GetAllAsync()).ReturnsAsync(new List<StudentResponse> { TestData.Student(1) });
 
+        // Act
         var response = await ClientFor("Student").GetAsync("/api/students");
 
+        // Assert
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
     [Fact]
     public async Task Student_Post_Returns403_AndRepositoryIsNeverCalled()
     {
+        // Act
         var response = await ClientFor("Student").PostAsJsonAsync("/api/students", TestData.ValidRequest());
 
+        // Assert
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
         _repository.Verify(r => r.CreateAsync(It.IsAny<StudentRequest>(), It.IsAny<int>()), Times.Never);
     }
@@ -108,11 +118,14 @@ public class RoleAuthorizationTests : IClassFixture<WebApplicationFactory<Progra
     [Fact]
     public async Task Student_PutAndDelete_Return403()
     {
+        // Arrange
         var client = ClientFor("Student");
 
+        // Act
         var put = await client.PutAsJsonAsync("/api/students/1", TestData.ValidRequest());
         var delete = await client.DeleteAsync("/api/students/1");
 
+        // Assert
         Assert.Equal(HttpStatusCode.Forbidden, put.StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, delete.StatusCode);
     }
@@ -120,18 +133,23 @@ public class RoleAuthorizationTests : IClassFixture<WebApplicationFactory<Progra
     [Fact]
     public async Task Teacher_Post_Returns201()
     {
+        // Arrange
         _repository.Setup(r => r.CreateAsync(It.IsAny<StudentRequest>(), 1)).ReturnsAsync(TestData.Student(10));
 
+        // Act
         var response = await ClientFor("Teacher").PostAsJsonAsync("/api/students", TestData.ValidRequest());
 
+        // Assert
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
     }
 
     [Fact]
     public async Task Teacher_PostInvalidBody_Returns400_WithFieldErrors()
     {
+        // Act
         var response = await ClientFor("Teacher").PostAsJsonAsync("/api/students", new { name = "", email = "bad" });
 
+        // Assert
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         var error = await response.Content.ReadFromJsonAsync<ErrorResponse>();
         Assert.NotNull(error!.Errors);
@@ -141,10 +159,13 @@ public class RoleAuthorizationTests : IClassFixture<WebApplicationFactory<Progra
     [Fact]
     public async Task RepositoryThrows_ClientGets500Json()
     {
+        // Arrange
         _repository.Setup(r => r.GetAllAsync()).ThrowsAsync(new InvalidOperationException("DB down"));
 
+        // Act
         var response = await ClientFor("Teacher").GetAsync("/api/students");
 
+        // Assert
         Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
         var error = await response.Content.ReadFromJsonAsync<ErrorResponse>();
         Assert.Equal(500, error!.Status);
