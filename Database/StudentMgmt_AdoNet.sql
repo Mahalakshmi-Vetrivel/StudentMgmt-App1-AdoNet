@@ -1,13 +1,8 @@
 /* =====================================================================
    StudentMgmt_AdoNet.sql  –  App 1 (ADO.NET) database
-   ---------------------------------------------------------------------
-   HOW TO RUN: open this file in SSMS, connect to PSLENL105, press F5.
-   The script is SAFE TO RUN AGAIN: it only creates objects that do not
-   exist yet, and uses CREATE OR ALTER for the stored procedures.
-   It never deletes your data.
    ===================================================================== */
 
--- 1. Create the database (only if it does not exist yet)
+-- 1. Create the database 
 IF DB_ID(N'StudentMgmt_AdoNet') IS NULL
     CREATE DATABASE StudentMgmt_AdoNet;
 GO
@@ -15,12 +10,8 @@ GO
 USE StudentMgmt_AdoNet;
 GO
 
-/* ---------------------------------------------------------------------
-   2. TABLES  (3rd Normal Form)
-   Roles  1 ──< Users 1 ──< Students
-                 Users 1 ──< StudentAuditLog
-   --------------------------------------------------------------------- */
 
+-- 2. TABLES  
 -- Roles: lookup table. Storing the role name once (here) instead of in
 -- every user row avoids repeating data -> normalisation.
 IF OBJECT_ID(N'dbo.Roles', N'U') IS NULL
@@ -60,8 +51,6 @@ CREATE TABLE dbo.Students
 GO
 
 -- StudentAuditLog: history of every Create / Update / Delete.
--- StudentId deliberately has NO foreign key, so the history rows
--- survive after the student itself is deleted.
 IF OBJECT_ID(N'dbo.StudentAuditLog', N'U') IS NULL
 CREATE TABLE dbo.StudentAuditLog
 (
@@ -81,11 +70,9 @@ IF NOT EXISTS (SELECT 1 FROM dbo.Roles WHERE RoleName = N'Student')
     INSERT INTO dbo.Roles (RoleName) VALUES (N'Student');
 GO
 
-/* ---------------------------------------------------------------------
-   4. STORED PROCEDURES for the Student CRUD (usp_ = user stored procedure)
-   The C# code opens ONE SqlTransaction and calls the CRUD procedure and
-   usp_StudentAuditLog_Insert inside it, so both succeed or both roll back.
-   --------------------------------------------------------------------- */
+
+-- 4. STORED PROCEDURES for the Student CRUD (usp_ = user stored procedure)
+
 
 -- READ: every student + the name of the user who created it (JOIN)
 CREATE OR ALTER PROCEDURE dbo.usp_Student_GetAll
